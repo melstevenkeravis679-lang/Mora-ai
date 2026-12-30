@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mira AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #10111b;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 20px;
+  background: #191a29;
+  border-bottom: 1px solid #303044;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #a78bfa;
+}
+
+.status {
+  font-size: 12px;
+  color: #8be0ad;
+}
+
+main {
+  max-width: 800px;
+  margin: auto;
+  padding: 25px 16px 120px;
+}
+
+.welcome {
+  text-align: center;
+  margin-top: 100px;
+}
+
+.welcome h1 {
+  font-size: 32px;
+  color: #c4b5fd;
+}
+
+.welcome p {
+  color: #aaaabd;
+}
+
+#messages {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.message {
+  padding: 14px 17px;
+  border-radius: 15px;
+  max-width: 85%;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.user {
+  align-self: flex-end;
+  background: #6946c8;
+}
+
+.mira {
+  align-self: flex-start;
+  background: #222438;
+}
+
+.input-area {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 15px;
+  background: #151624;
+  border-top: 1px solid #303044;
+}
+
+.input-box {
+  max-width: 800px;
+  margin: auto;
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #41415a;
+  border-radius: 12px;
+  background: #222438;
+  color: white;
+  outline: none;
+  font-size: 15px;
+}
+
+button {
+  background: #8057e8;
+  color: white;
+  border: none;
+  padding: 0 20px;
+  border-radius: 12px;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+button:active {
+  background: #6240bc;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">✦ Mira AI</div>
+  <div class="status">● Online</div>
+</header>
+
+<main>
+  <div class="welcome" id="welcome">
+    <h1>Hello, I'm Mira AI ✨</h1>
+    <p>Bagaimana saya boleh membantu awak hari ini?</p>
+  </div>
+
+  <div id="messages"></div>
+</main>
+
+<div class="input-area">
+  <div class="input-box">
+    <input
+      id="userInput"
+      type="text"
+      placeholder="Tanya Mira AI sesuatu..."
+    >
+    <button onclick="sendMessage()">➤</button>
+  </div>
+</div>
+
+<script>
+function sendMessage() {
+  const input = document.getElementById("userInput");
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  document.getElementById("welcome").style.display = "none";
+
+  const messages = document.getElementById("messages");
+
+  const userMessage = document.createElement("div");
+  userMessage.className = "message user";
+  userMessage.textContent = message;
+  messages.appendChild(userMessage);
+
+  const reply = document.createElement("div");
+  reply.className = "message mira";
+  reply.textContent =
+    "Hai! Saya Mira AI. Sambungan enjin AI sebenar belum diaktifkan. Kita sedang membinanya!";
+  messages.appendChild(reply);
+
+  input.value = "";
+  window.scrollTo(0, document.body.scrollHeight);
+}
+
+document.getElementById("userInput")
+  .addEventListener("keydown", function(event) {
+    if (event.key === "Enter") sendMessage();
+  });
+</script>
+
+</body>
+</html>
